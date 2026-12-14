@@ -54,7 +54,7 @@ def cmd_add(a):
     folder = "lessons/%s-%s/" % (date.isoformat(), slug)
     out = ROOT / folder / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(add_back_link(src.read_text(encoding="utf-8")), encoding="utf-8")
+    out.write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
 
     vocab = json.loads(pathlib.Path(a.vocab).read_text(encoding="utf-8"))
     rows = [r for s in vocab["sections"] for r in s["rows"]]
